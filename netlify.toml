@@ -1,0 +1,13 @@
+[build]
+  publish = "dist/public"
+  command = "npm install && npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--prefix=/opt/buildhome/cache/node_modules"
+
+# SPA routing - all routes should serve index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
